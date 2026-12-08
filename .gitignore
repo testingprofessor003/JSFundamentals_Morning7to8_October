@@ -4,3 +4,10 @@ node_modules/
 .idea
 GIT_EXECUTIONS
 SYLLABUS.md
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

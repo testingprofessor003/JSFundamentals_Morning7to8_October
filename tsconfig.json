@@ -1,4 +1,5 @@
 {
+  "ts-node": "node",
   "compilerOptions": {
     // JS version the code is checked against (latest features allowed)
     "target": "esnext",

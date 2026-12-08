@@ -1,2 +1,6 @@
 node_modules/
 .DS_Store
+.claude
+.idea
+GIT_EXECUTIONS
+SYLLABUS.md

@@ -15,7 +15,7 @@ test("My First Test Case", async({page}) => {
 test("Opening multiple applications in multiple tabs",async({browser}) => {
 
     //Browser is the one that we use day in and day out
-    //BrowserContext is similar to the Browser Profile that we use
+    //BrowserContext is similar to the Browser Profile that we use (Chrome Profile)
     //Page is similar to a tab
 
     //Inside one browser we can have multiple Browser Contexts
@@ -46,6 +46,24 @@ test("Opening multiple applications in multiple tabs",async({browser}) => {
 
     //Switch to this particular tab (Switch to Cricbuzz tab)
     await page2.bringToFront();
+
+    //Switch across all the tabs launched
+
+    await new Promise(resolve => setTimeout(resolve, 1000));
+
+    //We are fetching the complete list of pages/tabs launched under that browser context
+    let tabsList:Page[]=await context1.pages().concat(await context2.pages());
+
+    for(let tab of tabsList){
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        await tab.bringToFront();
+
+        //Prints the title of the page launched
+        console.log(await tab.title());
+
+        //Prints the URL of the application launched
+        console.log(tab.url());
+    }
 });
 
 //Automatically closes the browser once the execution is completed

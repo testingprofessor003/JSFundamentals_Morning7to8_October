@@ -29,7 +29,7 @@ export default defineConfig({
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    trace: 'on',
 
     headless:false, //Runs the code in the actual browser else it will run in the background
 
@@ -44,6 +44,8 @@ export default defineConfig({
     viewport: {height:1920, width:1080}, //In Which dimensions you want to run the browser
 
     locale:"en-US", //English Language
+
+    testIdAttribute:"id"
   },
 
   /* Configure projects for major browsers */

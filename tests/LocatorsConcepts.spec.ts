@@ -6,12 +6,11 @@ test("Understanding the concepts of Locators",async () => {
     //channel means we run the code in the actual Chrome Browser
     const browser:Browser = await chromium.launch({headless:false,channel:"chrome",args:['--start-maximized']});
 
-    const browserContext:BrowserContext=await browser.newContext();
+    //viewport:null tells Playwright not to force a fixed window size, so --start-maximized can take effect
+    //deviceScaleFactor must be cleared too, since the project config (devices['Desktop Chrome']) auto-merges one in, and it's incompatible with viewport:null
+    const browserContext:BrowserContext=await browser.newContext({viewport:null,deviceScaleFactor:undefined});
 
     const page:Page = await browserContext.newPage();
-
-    //Setting the size of the tab
-    page.setViewportSize({width:1920,height:1080});
 
     await page.goto("https://seleniumsessions.testingprofessor.net");
 

@@ -33,7 +33,7 @@ export default defineConfig({
 
     headless:false, //Runs the code in the actual browser else it will run in the background
 
-    baseURL: 'https://cricbuzz.com', //What is the baseURL of your application
+    baseURL: 'https://seleniumsessions.testingprofessor.net/', //What is the baseURL of your application
 
     video:'on-first-retry', //Capture the video evidence on the first retry
 

@@ -1,0 +1,1 @@
+//We will add all the generic functions related to the playwright framework

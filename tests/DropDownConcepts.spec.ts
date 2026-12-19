@@ -45,6 +45,23 @@ test.describe("Performing Dropdown Operations", ()=> {
         await dropdownActions.selectOptionFromGroupDropDown("Apple");
     })
 
+    test("Handling Dropdowns without a <select> tag",async ({page})=> {
+        await new Promise(resolve => setTimeout(resolve, 2000));
+
+        await page.evaluate(() => window.scrollBy(0,1200));
+        await dropdownActions.selectEnvironment("Staging");
+    })
+
+    test("Handling Dependant DropDowns", async ({page})=> {
+
+        await new Promise(resolve => setTimeout(resolve, 2000));
+
+        //Scroll to the top
+        await page.evaluate(() => window.scrollBy(0,-document.body.scrollHeight));
+
+        await dropdownActions.performCascadeDropDownSelections("UK","England");
+    })
+
     //Runs after each and every test case
     test.afterEach(async({page},testInfo) => {
         await page.screenshot({path: 'Screenshots/SampleScreenshot.png'});

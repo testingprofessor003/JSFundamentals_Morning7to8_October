@@ -6,12 +6,27 @@ class DropDownFunctions
     private readonly basicDropDown:Locator;
     private readonly groupDropDown:Locator;
 
+    private readonly ddl_Environment:Locator;
+    private readonly options_Environment: Locator;
+
+    private readonly ddl_CascadeCountry: Locator;
+    private readonly ddl_CascadeState: Locator;
+    private readonly ddl_CascadeCity: Locator;
+
     constructor(page:Page) {
         this.page = page;
 
         //We can use page.locator to deal with CSS Selectors
         this.basicDropDown=page.locator("#native-select");
         this.groupDropDown=page.locator("#grouped-select");
+
+        this.ddl_Environment=page.locator("#custom-dropdown-trigger");
+        this.options_Environment=page.locator("//button[starts-with(@data-testid,'custom-option')]");
+
+        this.ddl_CascadeCountry=page.getByTestId("cascade-country");
+        this.ddl_CascadeState=page.getByTestId("cascade-state");
+        this.ddl_CascadeCity=page.getByTestId("cascade-city");
+
     }
 
     /***************************************************************/
@@ -56,6 +71,50 @@ class DropDownFunctions
         await expect(this.basicDropDown).toHaveValue(option);
     }
 
+    async selectEnvironment(option:string):Promise<void>
+    {
+        await this.ddl_Environment.click();
+
+        let count=await this.options_Environment.count();
+
+        if(count>0)
+        {
+            for(let i=0;i<count;i++)
+            {
+                if(await this.options_Environment.nth(i).innerText() == option)
+                {
+                    await this.options_Environment.nth(i).click();
+                    break;
+                }
+            }
+        }
+    }
+
+    async performCascadeDropDownSelections(...option:string[])
+    {
+        const countries:string[] = await this.ddl_CascadeCountry.evaluateAll((elements: HTMLOptionElement[])=> elements.map(el=> el.value));
+        const states:string[] = await this.ddl_CascadeState.evaluateAll((elements: HTMLOptionElement[])=> elements.map(el=> el.value));
+        const city:string[] = await this.ddl_CascadeCity.evaluateAll((elements: HTMLOptionElement[])=> elements.map(el=> el.value));
+
+        if((await this.ddl_CascadeCountry.locator(" option").allInnerTexts()).includes(option[0])) {
+            await this.ddl_CascadeCountry.selectOption({label: option[0]});
+        }
+
+        else if(countries.includes(option[0])) {
+            //Selecting an option based on the value attribute
+            this.ddl_CascadeCountry.selectOption(option[0]);
+        }
+
+        /*********************************************************/
+
+        if((await (await this.ddl_CascadeState).locator(" option").allInnerTexts()).includes(option[1])) {
+            await this.ddl_CascadeState.selectOption({label: option[1]});
+        }
+
+        else if(states.includes(option[1])) {
+            this.ddl_CascadeState.selectOption(option[1]);
+        }
+    }
 
 }
 
